@@ -1,0 +1,33 @@
+{% extends 'crm/base.html' %}
+{% block title %}Zlecenia{% endblock %}
+{% block head %}<style>
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto}
+.col{background:#e9edf6;border-radius:var(--r);padding:12px;min-height:200px}
+.col h2{display:flex;justify-content:space-between;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.job{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.job b{display:block}.job .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 0}
+.job select{padding:5px 8px;font-size:13px}
+</style>{% endblock %}
+{% block content %}
+<div class="top"><h1>Zlecenia</h1><a class="btn" href="{% url 'job_new' %}">+ Nowe zlecenie</a></div>
+<div class="board">
+  {% for col in columns %}
+  <div class="col">
+    <h2><span>{{ col.label }}</span><span>{{ col.jobs|length }}</span></h2>
+    {% for j in col.jobs %}
+    <div class="job">
+      <a href="{% url 'job_edit' j.pk %}"><b>{{ j.title }}</b></a>
+      <a class="muted" href="{{ j.client.get_absolute_url }}">{{ j.client }}</a>
+      <div class="meta"><span>{{ j.price|floatformat:0 }} zł</span>
+        <span class="{% if j.due_date and j.due_date < today and j.status != 'done' and j.status != 'cancelled' %}bad{% endif %}">{{ j.due_date|date:"d.m"|default:"bez terminu" }}</span></div>
+      <form method="post" action="{% url 'job_status' j.pk %}">{% csrf_token %}
+        <select name="status" onchange="this.form.submit()" aria-label="Zmień status">
+          {% for v, l in statuses %}<option value="{{ v }}" {% if v == j.status %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </form>
+    </div>
+    {% empty %}<p class="empty">Pusto</p>{% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'crm/base.html' %}
+{% block title %}Klienci{% endblock %}
+{% block content %}
+<div class="top"><h1>Klienci</h1><a class="btn" href="{% url 'client_new' %}">+ Nowy klient</a></div>
+<div class="card">
+  <form method="get" style="margin-bottom:12px"><input name="q" value="{{ q }}" placeholder="Szukaj po nazwisku, firmie, e-mailu lub telefonie…" autofocus></form>
+  <table>
+    <tr><th>Klient</th><th>Firma</th><th>Telefon</th><th>E-mail</th><th>Zlecenia</th></tr>
+    {% for c in clients %}
+    <tr><td><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></td><td>{{ c.company|default:"—" }}</td><td>{{ c.phone|default:"—" }}</td><td>{{ c.email|default:"—" }}</td><td>{{ c.job_count }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="empty">Nic nie znaleziono.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

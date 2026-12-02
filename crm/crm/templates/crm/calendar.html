@@ -1,0 +1,25 @@
+{% extends 'crm/base.html' %}
+{% block title %}Kalendarz{% endblock %}
+{% block head %}<style>
+.week{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:10px;overflow-x:auto}
+.day{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:260px}
+.day.today{border:2px solid var(--brand)}
+.day h3{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:capitalize}.day h3 b{display:block;font-size:20px;color:var(--ink)}
+.ev{display:block;background:#eef1ff;border-left:3px solid var(--brand);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:13px;color:var(--ink)}
+.ev small{display:block;color:var(--muted)}
+</style>{% endblock %}
+{% block content %}
+<div class="top"><h1>Kalendarz</h1>
+  <div><a class="btn light" href="?tydzien={{ prev }}">← Poprzedni</a> <a class="btn light" href="?">Dziś</a> <a class="btn light" href="?tydzien={{ next }}">Następny →</a> <a class="btn" href="{% url 'booking_new' %}">+ Rezerwacja</a></div>
+</div>
+<div class="week">
+  {% for d, items in days %}
+  <div class="day {% if d == today %}today{% endif %}">
+    <h3>{{ d|date:"l" }}<b>{{ d|date:"d.m" }}</b></h3>
+    {% for b in items %}
+      <a class="ev" href="{% url 'booking_edit' b.pk %}">{{ b.start|time:"H:i" }}–{{ b.end|time:"H:i" }} {{ b.service }}<small>{{ b.client }}</small></a>
+    {% empty %}<p class="empty">—</p>{% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

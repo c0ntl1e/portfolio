@@ -1,0 +1,16 @@
+{% extends 'crm/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block head %}<style>
+.f{max-width:620px;display:grid;gap:14px}.f label{font-weight:600;font-size:14px;display:block;margin-bottom:5px}
+.errorlist{color:var(--bad);margin:4px 0 0;padding:0;list-style:none;font-size:13px}.nonfield{background:#fdecec;border:1px solid #f5c2c2;padding:10px 14px;border-radius:8px}
+</style>{% endblock %}
+{% block content %}
+<div class="top"><h1>{{ title }}</h1></div>
+<form method="post" class="card f" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="nonfield">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}
+    <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <div><button class="btn">Zapisz</button> <a class="btn light" href="javascript:history.back()">Anuluj</a></div>
+</form>
+{% endblock %}

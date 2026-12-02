@@ -1,0 +1,26 @@
+{% extends 'crm/base.html' %}
+{% block title %}{{ client.name }}{% endblock %}
+{% block content %}
+<div class="top">
+  <div><h1>{{ client.name }}</h1><span class="muted">{{ client.company }}</span></div>
+  <div><a class="btn light" href="{% url 'client_edit' client.pk %}">Edytuj</a> <a class="btn" href="{% url 'job_new' %}?client={{ client.pk }}">+ Zlecenie</a></div>
+</div>
+<div class="grid g4">
+  <div class="card kpi"><b>{{ jobs|length }}</b><span>zleceń</span></div>
+  <div class="card kpi"><b>{{ total|floatformat:0 }} zł</b><span>zapłacone (zakończone)</span></div>
+  <div class="card"><span class="muted">Kontakt</span><br>{{ client.phone|default:"—" }}<br>{% if client.email %}<a href="mailto:{{ client.email }}">{{ client.email }}</a>{% endif %}</div>
+</div>
+{% if client.notes %}<div class="card" style="margin-top:16px"><h2>Notatki</h2>{{ client.notes|linebreaksbr }}</div>{% endif %}
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h2>Zlecenia</h2>
+    <table>{% for j in jobs %}
+      <tr><td><a href="{% url 'job_edit' j.pk %}">{{ j.title }}</a></td><td>{{ j.price|floatformat:0 }} zł</td><td><span class="badge s-{{ j.status }}">{{ j.get_status_display }}</span></td></tr>
+    {% empty %}<tr><td class="empty">Brak zleceń.</td></tr>{% endfor %}</table>
+  </div>
+  <div class="card"><h2>Ostatnie rezerwacje</h2>
+    <table>{% for b in bookings %}
+      <tr><td>{{ b.start|date:"d.m.Y H:i" }}</td><td><a href="{% url 'booking_edit' b.pk %}">{{ b.service }}</a></td></tr>
+    {% empty %}<tr><td class="empty">Brak rezerwacji.</td></tr>{% endfor %}</table>
+  </div>
+</div>
+{% endblock %}

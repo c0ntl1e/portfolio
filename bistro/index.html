@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bistro Nad Narwią — kuchnia sezonowa w Łomży</title>
+<meta name="description" content="Projekt demonstracyjny: strona restauracji z menu, galerią, rezerwacją stolika i mapą dojazdu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="logo" href="#top">Nad&nbsp;Narwią</a>
+  <button class="burger" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+  <nav class="links">
+    <a href="#o-nas">O nas</a>
+    <a href="#menu">Menu</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="btn small" href="#rezerwacja">Zarezerwuj stolik</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Bistro · Łomża</p>
+    <h1>Kuchnia sezonowa<br>z lokalnych produktów</h1>
+    <p class="lead">Codziennie świeże pierogi, ryby z Narwi i desery z owoców od okolicznych sadowników.</p>
+    <div class="cta">
+      <a class="btn" href="#rezerwacja">Zarezerwuj stolik</a>
+      <a class="btn ghost" href="#menu">Zobacz menu</a>
+    </div>
+    <ul class="hours">
+      <li><b>Pn–Czw</b> 12:00–22:00</li>
+      <li><b>Pt–Sob</b> 12:00–23:00</li>
+      <li><b>Nd</b> 12:00–20:00</li>
+    </ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="170" fill="#f3e3cf"/><circle cx="200" cy="200" r="120" fill="#fff" stroke="#e7cfae" stroke-width="6"/><circle cx="170" cy="180" r="34" fill="#c9733d"/><circle cx="235" cy="215" r="28" fill="#7a9a5b"/><circle cx="205" cy="160" r="16" fill="#e2b04a"/><path d="M150 245c30 20 75 22 105 0" stroke="#c9733d" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="40" y="90" width="12" height="220" rx="6" fill="#3b2f2a"/><rect x="348" y="90" width="12" height="220" rx="6" fill="#3b2f2a"/></svg>
+  </div>
+</section>
+
+<section id="o-nas" class="section about">
+  <div>
+    <h2>O nas</h2>
+    <p>Jesteśmy małym, rodzinnym bistro na 40 miejsc. Menu zmieniamy co sezon, a większość składników kupujemy od producentów w promieniu 50 km.</p>
+    <p>Organizujemy też przyjęcia okolicznościowe do 30 osób i catering firmowy.</p>
+  </div>
+  <ul class="stats">
+    <li><b>4.8</b><span>średnia ocen gości</span></li>
+    <li><b>12</b><span>lokalnych dostawców</span></li>
+    <li><b>40</b><span>miejsc na sali</span></li>
+  </ul>
+</section>
+
+<section id="menu" class="section">
+  <h2>Menu</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="przystawki">Przystawki</button>
+    <button role="tab" aria-selected="false" data-tab="dania">Dania główne</button>
+    <button role="tab" aria-selected="false" data-tab="desery">Desery</button>
+    <button role="tab" aria-selected="false" data-tab="napoje">Napoje</button>
+  </div>
+  <div class="menu-list" id="menu-list" role="tabpanel"></div>
+  <p class="note">🌱 — danie wegetariańskie. Informacje o alergenach u obsługi.</p>
+</section>
+
+<section id="galeria" class="section">
+  <h2>Galeria</h2>
+  <div class="gallery">
+    <figure style="--c1:#c9733d;--c2:#e2b04a"><figcaption>Pierogi z kaszanką</figcaption></figure>
+    <figure style="--c1:#7a9a5b;--c2:#c8d6a8"><figcaption>Sałatka z kozim serem</figcaption></figure>
+    <figure style="--c1:#3b5b7a;--c2:#9ab8cf"><figcaption>Sandacz z Narwi</figcaption></figure>
+    <figure style="--c1:#8c3b4a;--c2:#e0a2ad"><figcaption>Tarta z wiśniami</figcaption></figure>
+    <figure style="--c1:#3b2f2a;--c2:#a08672"><figcaption>Sala główna</figcaption></figure>
+    <figure style="--c1:#5b7a3b;--c2:#e2b04a"><figcaption>Ogródek letni</figcaption></figure>
+  </div>
+</section>
+
+<section id="rezerwacja" class="section booking">
+  <div>
+    <h2>Rezerwacja stolika</h2>
+    <p>Potwierdzenie wyślemy SMS-em w ciągu 15 minut. Przy grupach powyżej 8 osób prosimy o kontakt telefoniczny.</p>
+  </div>
+  <form id="booking-form" novalidate>
+    <label>Imię i nazwisko<input name="name" required minlength="3" autocomplete="name"></label>
+    <label>Telefon<input name="phone" type="tel" required pattern="[0-9 +]{9,15}" autocomplete="tel" placeholder="np. 600 100 200"></label>
+    <div class="row">
+      <label>Data<input name="date" type="date" required></label>
+      <label>Godzina<select name="time" required></select></label>
+      <label>Osoby<select name="guests" required>
+        <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+      </select></label>
+    </div>
+    <label>Uwagi (opcjonalnie)<textarea name="notes" rows="3" placeholder="np. krzesełko dla dziecka"></textarea></label>
+    <button class="btn" type="submit">Wyślij rezerwację</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section id="kontakt" class="section contact">
+  <div>
+    <h2>Kontakt i dojazd</h2>
+    <p>ul. Przykładowa 12, 18-400 Łomża</p>
+    <p><a href="tel:+48600100200">+48 600 100 200</a><br><a href="mailto:kontakt@example.com">kontakt@example.com</a></p>
+    <p>Bezpłatny parking dla gości za budynkiem.</p>
+  </div>
+  <iframe title="Mapa dojazdu" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=22.04%2C53.17%2C22.09%2C53.19&amp;layer=mapnik"></iframe>
+</section>
+
+<footer>
+  <p>© 2026 Bistro Nad Narwią · <small>Projekt demonstracyjny do portfolio — fikcyjna restauracja.</small></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

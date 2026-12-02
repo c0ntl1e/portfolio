@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — strony, aplikacje webowe i automatyzacja</title>
+<meta name="description" content="Projekty: strony internetowe, aplikacje Django, automatyzacja w Pythonie, szablony e-mail.">
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--ink:#e9ecf6;--muted:#9aa3bf;--brand:#7c93ff;--line:#262c47}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1080px;margin:auto;padding:64px 20px}
+h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 10px;line-height:1.15}.lead{color:var(--muted);max-width:44em;font-size:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 48px}.tags span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line);background:#222}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{margin:0;font-size:1.2rem}.body p{margin:0;color:var(--muted);font-size:.95rem}
+.stack{font-size:.8rem;color:var(--brand)}
+.links{margin-top:auto;display:flex;gap:14px;padding-top:8px}.links a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--brand)}
+footer{color:var(--muted);text-align:center;padding:30px;font-size:.9rem}
+footer a{color:var(--brand)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Strony, aplikacje webowe<br>i automatyzacja</h1>
+  <p class="lead">Tworzę responsywne strony dla firm, aplikacje w Django oraz skrypty w Pythonie, które oszczędzają czas. Poniżej projekty demonstracyjne — każdy można otworzyć i przetestować.</p>
+  <div class="tags"><span>HTML/CSS/JS</span><span>Python</span><span>Django</span><span>SQL</span><span>WordPress</span><span>Docker</span><span>Linux</span></div>
+
+  <div class="grid">
+    <article class="card">
+      <img src="screenshots/bistro.png" alt="Strona restauracji Bistro Nad Narwią">
+      <div class="body">
+        <h2>Strona restauracji</h2>
+        <p>Responsywna strona z menu w zakładkach, galerią, rezerwacją stolika z walidacją i mapą dojazdu.</p>
+        <span class="stack">HTML · CSS · JavaScript</span>
+        <div class="links"><a href="bistro/">Otwórz demo</a><a href="https://github.com/c0ntl1e/portfolio/tree/main/bistro">Kod</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="screenshots/crm.png" alt="Panel MiniCRM">
+      <div class="body">
+        <h2>MiniCRM dla firmy usługowej</h2>
+        <p>Klienci, zlecenia na tablicy statusów, kalendarz rezerwacji z wykrywaniem kolizji, logowanie, testy.</p>
+        <span class="stack">Python · Django · SQLite</span>
+        <div class="links"><a href="crm-demo/">Podgląd</a><a href="https://github.com/c0ntl1e/portfolio/tree/main/crm">Kod</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="screenshots/price-monitor.png" alt="Raport zmian cen">
+      <div class="body">
+        <h2>Monitoring cen + raport</h2>
+        <p>Skrypt pobiera ceny produktów, zapisuje historię w bazie i generuje raport zmian (HTML + CSV do Excela).</p>
+        <span class="stack">Python · scraping · SQLite</span>
+        <div class="links"><a href="price-monitor/report/">Przykładowy raport</a><a href="https://github.com/c0ntl1e/portfolio/tree/main/price-monitor">Kod</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="screenshots/newsletter.png" alt="Szablon newslettera">
+      <div class="body">
+        <h2>Szablon newslettera HTML</h2>
+        <p>Mailing kompatybilny z Outlookiem (VML, tabele) i Gmailem, responsywny na telefonach.</p>
+        <span class="stack">HTML e-mail · Outlook · Gmail</span>
+        <div class="links"><a href="newsletter/">Otwórz</a><a href="https://github.com/c0ntl1e/portfolio/tree/main/newsletter">Kod</a></div>
+      </div>
+    </article>
+  </div>
+</main>
+<footer>Kontakt: <a href="https://useme.com/pl/roles/contractor/c0ntl1e,715797/">profil na Useme</a></footer>
+</body>
+</html>

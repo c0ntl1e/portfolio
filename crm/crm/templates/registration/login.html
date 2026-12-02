@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logowanie · MiniCRM</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#151a2d,#3b4fb8);font:15px/1.5 system-ui,sans-serif}
+form{background:#fff;padding:32px;border-radius:14px;width:min(360px,90vw);display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+h1{margin:0;font-size:22px}label{font-weight:600;font-size:14px}input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dfe3ee;border-radius:8px;font:inherit;margin-top:4px}
+button{background:#4f6bed;color:#fff;border:0;border-radius:8px;padding:11px;font:inherit;font-weight:600;cursor:pointer}
+.err{color:#d64545;font-size:14px}.hint{color:#69728a;font-size:13px;margin:0}
+</style></head>
+<body>
+<form method="post">{% csrf_token %}
+  <h1>◆ MiniCRM</h1>
+  {% if form.errors %}<p class="err">Nieprawidłowy login lub hasło.</p>{% endif %}
+  <label>Login{{ form.username }}</label>
+  <label>Hasło{{ form.password }}</label>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button>Zaloguj</button>
+  <p class="hint">Konto demo: <b>demo</b> / <b>demo1234</b></p>
+</form>
+</body></html>

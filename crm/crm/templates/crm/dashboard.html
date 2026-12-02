@@ -1,0 +1,31 @@
+{% extends 'crm/base.html' %}
+{% block title %}Pulpit{% endblock %}
+{% block content %}
+<div class="top"><h1>Pulpit</h1>
+  <div><a class="btn light" href="{% url 'booking_new' %}">+ Rezerwacja</a> <a class="btn" href="{% url 'job_new' %}">+ Zlecenie</a></div>
+</div>
+<div class="grid g4">
+  <div class="card kpi"><b>{{ clients_count }}</b><span>klientów</span></div>
+  <div class="card kpi"><b>{{ open_jobs }}</b><span>otwartych zleceń</span></div>
+  <div class="card kpi"><b>{{ pipeline|floatformat:0 }} zł</b><span>wartość otwartych zleceń</span></div>
+  <div class="card kpi"><b>{{ month_revenue|floatformat:0 }} zł</b><span>przychód w tym miesiącu</span></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <h2>Najbliższe 7 dni</h2>
+    {% if upcoming %}
+    <table>{% for b in upcoming %}
+      <tr><td>{{ b.start|date:"D d.m, H:i" }}</td><td>{{ b.service }}</td><td><a href="{{ b.client.get_absolute_url }}">{{ b.client }}</a></td></tr>
+    {% endfor %}</table>
+    {% else %}<p class="empty">Brak rezerwacji.</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>Zlecenia po terminie</h2>
+    {% if overdue %}
+    <table>{% for j in overdue %}
+      <tr><td><a href="{% url 'job_edit' j.pk %}">{{ j.title }}</a><br><small class="muted">{{ j.client }}</small></td><td class="bad">{{ j.due_date|date:"d.m.Y" }}</td><td><span class="badge s-{{ j.status }}">{{ j.get_status_display }}</span></td></tr>
+    {% endfor %}</table>
+    {% else %}<p class="empty">Wszystko na czas 👍</p>{% endif %}
+  </div>
+</div>
+{% endblock %}
