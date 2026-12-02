@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesperyna — perfumy na każdą godzinę wieczoru</title>
+<meta name="description" content="Trzy zapachy na trzy godziny wieczoru. Projekt demonstracyjny: strona, której kolory zmieniają się razem z porą dnia.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="flacon" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top">Vesperyna</a>
+  <nav aria-label="Główna">
+    <a href="#zapachy">Zapachy</a>
+    <a href="#skladniki">Składniki</a>
+    <a href="#godzina">Twoja godzina</a>
+    <a href="#probki">Próbki</a>
+  </nav>
+  <span class="clock" aria-hidden="true">18:10</span>
+</header>
+
+<main id="top">
+  <section class="hero" data-key="hero">
+    <h1 aria-label="Vesperyna"><span class="word" aria-hidden="true">Vesperyna</span></h1>
+    <p class="hero-line">Trzy zapachy.<br>Trzy godziny wieczoru.</p>
+    <a class="hero-go" href="#zapachy">Zacznij o zmierzchu</a>
+  </section>
+
+  <section class="manifest" data-key="manifest">
+    <p>Zapach nie stoi w miejscu. O osiemnastej jest ciepły jak skóra po słońcu, po dwudziestej gęstnieje, a przed północą zostaje z niego tylko chłód lasu. Dlatego każdy flakon ma swoją godzinę.</p>
+  </section>
+
+  <div id="zapachy">
+    <section class="chapter" data-key="c1" data-side="left">
+      <div class="stage">
+        <p class="hour" aria-hidden="true">18:40</p>
+        <div class="copy">
+          <p class="when">18:40, złota godzina</p>
+          <h2>Szafran</h2>
+          <p class="lead">Ostatnie światło na ciepłym kamieniu. Suchy, miodowy, trochę słony.</p>
+          <dl class="notes">
+            <div><dt>Głowa</dt><dd>szafran, skórka pomarańczy</dd></div>
+            <div><dt>Serce</dt><dd>miód gryczany, róża</dd></div>
+            <div><dt>Baza</dt><dd>drewno sandałowe, sól</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" data-key="c2" data-side="right">
+      <div class="stage">
+        <p class="hour" aria-hidden="true">20:15</p>
+        <div class="copy">
+          <p class="when">20:15, zmierzch</p>
+          <h2>Granat</h2>
+          <p class="lead">Owoc rozłupany na stole, czerwone wino, aksamit zasłon.</p>
+          <dl class="notes">
+            <div><dt>Głowa</dt><dd>granat, różowy pieprz</dd></div>
+            <div><dt>Serce</dt><dd>irys, czerwone wino</dd></div>
+            <div><dt>Baza</dt><dd>skóra, paczula</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" data-key="c3" data-side="left">
+      <div class="stage">
+        <p class="hour" aria-hidden="true">23:50</p>
+        <div class="copy">
+          <p class="when">23:50, przed północą</p>
+          <h2>Mech</h2>
+          <p class="lead">Las po deszczu, kiedy nikt już nie patrzy. Zimny, zielony, cichy.</p>
+          <dl class="notes">
+            <div><dt>Głowa</dt><dd>mięta wodna, jałowiec</dd></div>
+            <div><dt>Serce</dt><dd>fiołek, mokra ziemia</dd></div>
+            <div><dt>Baza</dt><dd>mech dębowy, kadzidło</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="plates" id="skladniki" data-key="plates" aria-label="Składniki">
+    <div class="plates-pin">
+      <h2>Z czego jest wieczór</h2>
+      <div class="track" tabindex="0" role="group" aria-label="Składniki, przewijane w poziomie"></div>
+    </div>
+  </section>
+
+  <section class="dial" id="godzina" data-key="dial">
+    <h2>Ustaw swoją godzinę</h2>
+    <output class="dial-time" for="dial">19:20</output>
+    <input id="dial" type="range" min="1080" max="1439" value="1160" step="1" aria-label="Godzina wieczoru">
+    <div class="dial-ends" aria-hidden="true"><span>18:00</span><span>23:59</span></div>
+    <p class="dial-pick" aria-live="polite"></p>
+  </section>
+
+  <section class="order" id="probki" data-key="order">
+    <div class="order-in">
+      <h2>Zestaw próbek</h2>
+      <p>Wybierz zapachy, które chcesz poznać. Trzy fiolki po 2 ml, 49 zł.</p>
+      <form novalidate>
+        <fieldset>
+          <legend>Zapachy</legend>
+          <label><input type="checkbox" name="s" value="Szafran" checked><span>Szafran</span></label>
+          <label><input type="checkbox" name="s" value="Granat" checked><span>Granat</span></label>
+          <label><input type="checkbox" name="s" value="Mech" checked><span>Mech</span></label>
+        </fieldset>
+        <label class="field" for="email">E-mail</label>
+        <div class="row">
+          <input id="email" type="email" required autocomplete="email" placeholder="imie@example.com" aria-describedby="msg">
+          <button type="submit">Zamów próbki</button>
+        </div>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer data-key="footer">
+  <p class="end" aria-hidden="true">Dobranoc</p>
+  <p class="note">Projekt demonstracyjny do portfolio. Marka, zapachy i ceny są fikcyjne, a formularz niczego nie wysyła.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

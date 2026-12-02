@@ -4,6 +4,7 @@ Projekty demonstracyjne. Strona: https://c0ntl1e.github.io/portfolio/
 
 | Projekt | Technologie | Demo |
 |---|---|---|
+| [vesperyna](vesperyna/) — strona marki perfum: flakon 3D, paleta zmieniająca się z godziną (marka fikcyjna) | HTML, CSS, JS, WebGL | `vesperyna/` |
 | [saas](saas/) — animowany landing produktu SaaS (panel 3D, wykresy, cennik, FAQ) | HTML, CSS, JS, Canvas, SVG | `saas/` |
 | [bistro](bistro/) — strona restauracji z animacjami, menu, galerią i rezerwacją | HTML, CSS, JS | `bistro/` |
 | [crm](crm/) — MiniCRM: klienci, zlecenia, kalendarz rezerwacji | Python, Django, SQLite | `crm-demo/` (podgląd statyczny) |
