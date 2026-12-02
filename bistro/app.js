@@ -29,9 +29,10 @@ const pln = (n) => n.toFixed(2).replace('.', ',') + ' zł';
 
 function renderMenu(key) {
   list.innerHTML = '';
-  for (const [name, desc, price, veg] of MENU[key]) {
+  for (const [i, [name, desc, price, veg]] of MENU[key].entries()) {
     const el = document.createElement('div');
     el.className = 'dish';
+    el.style.setProperty('--i', i);
     el.innerHTML = `<div><h3></h3><p></p></div><span class="price"></span>`;
     el.querySelector('h3').textContent = name + (veg ? ' 🌱' : '');
     el.querySelector('p').textContent = desc;
@@ -44,10 +45,107 @@ document.querySelectorAll('.tabs button').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', 'false'));
     btn.setAttribute('aria-selected', 'true');
+    moveInk(btn);
     renderMenu(btn.dataset.tab);
   });
 });
 renderMenu('przystawki');
+
+// Sliding pill under the selected menu tab
+const ink = document.querySelector('.tab-ink');
+function moveInk(btn) {
+  ink.style.width = btn.offsetWidth + 'px';
+  ink.style.transform = `translateX(${btn.offsetLeft}px)`;
+}
+const selectedTab = () => document.querySelector('.tabs [aria-selected="true"]');
+window.addEventListener('load', () => moveInk(selectedTab()));
+window.addEventListener('resize', () => moveInk(selectedTab()));
+document.fonts?.ready.then(() => moveInk(selectedTab()));
+
+// ---------- Motion ----------
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Headline: wrap each word so it can rise from a mask, keep the <br>
+const h1 = document.querySelector('.hero h1');
+let wordIndex = 0;
+for (const node of [...h1.childNodes]) {
+  if (node.nodeType !== Node.TEXT_NODE) continue;
+  const frag = document.createDocumentFragment();
+  node.textContent.split(/(\s+)/).forEach((part) => {
+    if (!part) return;
+    if (/^\s+$/.test(part)) { frag.append(' '); return; }
+    const outer = document.createElement('span');
+    outer.className = 'word';
+    const inner = document.createElement('span');
+    inner.textContent = part;
+    inner.style.setProperty('--i', wordIndex++);
+    outer.append(inner);
+    frag.append(outer);
+  });
+  node.replaceWith(frag);
+}
+h1.classList.add('split');
+
+// Stagger children inside [data-stagger] containers
+document.querySelectorAll('[data-stagger]').forEach((group) => {
+  [...group.children].forEach((child, i) => child.style.setProperty('--delay', `${i * 0.12}s`));
+});
+
+// Count numbers up from zero
+function countUp(el) {
+  const target = parseFloat(el.dataset.count);
+  const decimals = Number(el.dataset.decimals || 0);
+  const fmt = (n) => n.toFixed(decimals).replace('.', ',');
+  if (reduceMotion) { el.textContent = fmt(target); return; }
+  const start = performance.now();
+  const dur = 1600;
+  const tick = (now) => {
+    const t = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = fmt(target * eased);
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// Reveal blocks when they scroll into view
+const io = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('in');
+    entry.target.querySelectorAll('[data-count]').forEach(countUp);
+    io.unobserve(entry.target);
+  }
+}, { threshold: 0, rootMargin: '0px 0px -12% 0px' }); // 0, not a ratio: Chrome counts clip-path, so a "wipe" item reports 0% until revealed
+document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+// Scroll-driven effects: nav state, progress bar, parallax
+const nav = document.querySelector('.nav');
+const progress = document.querySelector('.progress');
+const heroBg = document.querySelector('.hero-bg');
+const galleryImgs = [...document.querySelectorAll('.gallery img')];
+let ticking = false;
+
+function onScroll() {
+  const y = scrollY;
+  nav.classList.toggle('scrolled', y > 40);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  if (!reduceMotion) {
+    if (y < innerHeight) heroBg.style.transform = `translateY(${y * 0.3}px)`;
+    for (const img of galleryImgs) {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      const offset = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      img.style.setProperty('--py', `${(offset * -30).toFixed(1)}px`);
+    }
+  }
+  ticking = false;
+}
+addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+}, { passive: true });
+onScroll();
 
 // Mobile menu
 const burger = document.querySelector('.burger');
