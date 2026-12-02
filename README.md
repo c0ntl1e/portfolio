@@ -4,7 +4,8 @@ Projekty demonstracyjne. Strona: https://c0ntl1e.github.io/portfolio/
 
 | Projekt | Technologie | Demo |
 |---|---|---|
-| [bistro](bistro/) — strona restauracji z menu, galerią i rezerwacją | HTML, CSS, JS | `bistro/` |
+| [saas](saas/) — animowany landing produktu SaaS (panel 3D, wykresy, cennik, FAQ) | HTML, CSS, JS, Canvas, SVG | `saas/` |
+| [bistro](bistro/) — strona restauracji z animacjami, menu, galerią i rezerwacją | HTML, CSS, JS | `bistro/` |
 | [crm](crm/) — MiniCRM: klienci, zlecenia, kalendarz rezerwacji | Python, Django, SQLite | `crm-demo/` (podgląd statyczny) |
 | [price-monitor](price-monitor/) — monitoring cen z raportem HTML/CSV | Python, SQLite | `price-monitor/report/` |
 | [newsletter](newsletter/) — szablon e-mail zgodny z Outlook/Gmail | HTML e-mail | `newsletter/` |

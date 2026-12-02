@@ -8,8 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="nav" id="top">
   <a class="logo" href="#top">Nad&nbsp;Narwią</a>
   <button class="burger" aria-label="Otwórz menu" aria-expanded="false">☰</button>
@@ -23,41 +25,56 @@
 </header>
 
 <section class="hero">
+  <div class="hero-bg"><img src="img/hero.jpg" alt="" width="960" height="640" fetchpriority="high"></div>
   <div class="hero-text">
-    <p class="eyebrow">Bistro · Łomża</p>
+    <p class="eyebrow fade-in" style="--d:.1s">Bistro · Łomża</p>
     <h1>Kuchnia sezonowa<br>z lokalnych produktów</h1>
-    <p class="lead">Codziennie świeże pierogi, ryby z Narwi i desery z owoców od okolicznych sadowników.</p>
-    <div class="cta">
+    <p class="lead fade-in" style="--d:.8s">Codziennie świeże pierogi, ryby z Narwi i desery z owoców od okolicznych sadowników.</p>
+    <div class="cta fade-in" style="--d:1s">
       <a class="btn" href="#rezerwacja">Zarezerwuj stolik</a>
       <a class="btn ghost" href="#menu">Zobacz menu</a>
     </div>
-    <ul class="hours">
+    <ul class="hours fade-in" style="--d:1.2s">
       <li><b>Pn–Czw</b> 12:00–22:00</li>
       <li><b>Pt–Sob</b> 12:00–23:00</li>
       <li><b>Nd</b> 12:00–20:00</li>
     </ul>
   </div>
-  <div class="hero-art">
-    <img src="img/hero.jpg" alt="Danie podane na stole w restauracji" width="960" height="640">
+  <div class="hero-badge fade-in" style="--d:1.5s">
+    <div class="glass">
+      <b>4,8</b>
+      <div><span class="stars">★★★★★</span><small>412 opinii gości</small></div>
+    </div>
   </div>
+  <a class="scroll-cue" href="#o-nas" aria-label="Przewiń w dół"></a>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Pierogi ze śliwkami</span><span>Sandacz z Narwi</span><span>Chłodnik litewski</span><span>Tarta z wiśniami</span><span>Policzki wołowe</span><span>Lemoniada z miętą</span>
+    <span>Pierogi ze śliwkami</span><span>Sandacz z Narwi</span><span>Chłodnik litewski</span><span>Tarta z wiśniami</span><span>Policzki wołowe</span><span>Lemoniada z miętą</span>
+  </div>
+</div>
+
 <section id="o-nas" class="section about">
-  <div>
+  <div data-reveal="left">
+    <p class="eyebrow">Rodzinnie od 2014</p>
     <h2>O nas</h2>
     <p>Jesteśmy małym, rodzinnym bistro na 40 miejsc. Menu zmieniamy co sezon, a większość składników kupujemy od producentów w promieniu 50 km.</p>
     <p>Organizujemy też przyjęcia okolicznościowe do 30 osób i catering firmowy.</p>
   </div>
-  <ul class="stats">
-    <li><b>4.8</b><span>średnia ocen gości</span></li>
-    <li><b>12</b><span>lokalnych dostawców</span></li>
-    <li><b>40</b><span>miejsc na sali</span></li>
+  <ul class="stats" data-stagger>
+    <li data-reveal><b data-count="4.8" data-decimals="1">4,8</b><span>średnia ocen gości</span></li>
+    <li data-reveal><b data-count="12">12</b><span>lokalnych dostawców</span></li>
+    <li data-reveal><b data-count="40">40</b><span>miejsc na sali</span></li>
   </ul>
 </section>
 
 <section id="menu" class="section">
-  <h2>Menu</h2>
-  <div class="tabs" role="tablist">
+  <p class="eyebrow" data-reveal>Karta sezonowa</p>
+  <h2 data-reveal>Menu</h2>
+  <div class="tabs" role="tablist" data-reveal>
+    <span class="tab-ink" aria-hidden="true"></span>
     <button role="tab" aria-selected="true" data-tab="przystawki">Przystawki</button>
     <button role="tab" aria-selected="false" data-tab="dania">Dania główne</button>
     <button role="tab" aria-selected="false" data-tab="desery">Desery</button>
@@ -68,23 +85,24 @@
 </section>
 
 <section id="galeria" class="section">
-  <h2>Galeria</h2>
-  <div class="gallery">
-    <figure><img src="img/pierogi.jpg" alt="Pierogi na talerzu" loading="lazy"><figcaption>Pierogi ze śliwkami</figcaption></figure>
-    <figure><img src="img/salatka.jpg" alt="Sałatka z białym serem i pomidorami" loading="lazy"><figcaption>Sałatka z białym serem</figcaption></figure>
-    <figure><img src="img/ryba.jpg" alt="Ryba pieczona w papierze" loading="lazy"><figcaption>Ryba pieczona w papierze</figcaption></figure>
-    <figure><img src="img/tarta.jpg" alt="Tarta z wiśniami" loading="lazy"><figcaption>Tarta z wiśniami</figcaption></figure>
-    <figure><img src="img/sala.jpg" alt="Sala restauracji ze stolikami" loading="lazy"><figcaption>Sala główna</figcaption></figure>
-    <figure><img src="img/ogrodek.jpg" alt="Ogródek restauracji latem" loading="lazy"><figcaption>Ogródek letni</figcaption></figure>
+  <p class="eyebrow" data-reveal>Zajrzyj do nas</p>
+  <h2 data-reveal>Galeria</h2>
+  <div class="gallery" data-stagger>
+    <figure data-reveal="wipe"><img src="img/pierogi.jpg" alt="Pierogi na talerzu" loading="lazy"><figcaption>Pierogi ze śliwkami</figcaption></figure>
+    <figure data-reveal="wipe"><img src="img/salatka.jpg" alt="Sałatka z białym serem i pomidorami" loading="lazy"><figcaption>Sałatka z białym serem</figcaption></figure>
+    <figure data-reveal="wipe"><img src="img/ryba.jpg" alt="Ryba pieczona w papierze" loading="lazy"><figcaption>Ryba pieczona w papierze</figcaption></figure>
+    <figure data-reveal="wipe"><img src="img/tarta.jpg" alt="Tarta z wiśniami" loading="lazy"><figcaption>Tarta z wiśniami</figcaption></figure>
+    <figure data-reveal="wipe"><img src="img/sala.jpg" alt="Sala restauracji ze stolikami" loading="lazy"><figcaption>Sala główna</figcaption></figure>
+    <figure data-reveal="wipe"><img src="img/ogrodek.jpg" alt="Ogródek restauracji latem" loading="lazy"><figcaption>Ogródek letni</figcaption></figure>
   </div>
 </section>
 
 <section id="rezerwacja" class="section booking">
-  <div>
+  <div data-reveal="left">
     <h2>Rezerwacja stolika</h2>
     <p>Potwierdzenie wyślemy SMS-em w ciągu 15 minut. Przy grupach powyżej 8 osób prosimy o kontakt telefoniczny.</p>
   </div>
-  <form id="booking-form" novalidate>
+  <form id="booking-form" novalidate data-reveal="right">
     <label>Imię i nazwisko<input name="name" required minlength="3" autocomplete="name"></label>
     <label>Telefon<input name="phone" type="tel" required pattern="[0-9 +]{9,15}" autocomplete="tel" placeholder="np. 600 100 200"></label>
     <div class="row">
@@ -101,13 +119,13 @@
 </section>
 
 <section id="kontakt" class="section contact">
-  <div>
+  <div data-reveal="left">
     <h2>Kontakt i dojazd</h2>
     <p>ul. Przykładowa 12, 18-400 Łomża</p>
     <p><a href="tel:+48600100200">+48 600 100 200</a><br><a href="mailto:kontakt@example.com">kontakt@example.com</a></p>
     <p>Bezpłatny parking dla gości za budynkiem.</p>
   </div>
-  <iframe title="Mapa dojazdu" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=22.04%2C53.17%2C22.09%2C53.19&amp;layer=mapnik"></iframe>
+  <iframe data-reveal="zoom" title="Mapa dojazdu" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=22.04%2C53.17%2C22.09%2C53.19&amp;layer=mapnik"></iframe>
 </section>
 
 <footer>
