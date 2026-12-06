@@ -7,3 +7,5 @@ staticfiles/
 .claude/
 useme-plan.md
 useme-oferty.md
+.env
+tg-bot/data/
